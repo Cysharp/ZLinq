@@ -31,5 +31,23 @@ public class Empty
         span.Length.ShouldBe(0);
 
         valueEnumerable.TryCopyTo([], 0).ShouldBeTrue();
+        valueEnumerable.TryCopyTo(new int[1], 0).ShouldBeFalse();
+        valueEnumerable.TryCopyTo(new int[1], ^1).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void ElementAccessThroughOperators()
+    {
+        Assert.Throws<InvalidOperationException>(() => ValueEnumerable.Empty<int>().Select(x => x - 1).First());
+        Assert.Throws<InvalidOperationException>(() => ValueEnumerable.Empty<int>().Select(x => x - 1).Last());
+        Assert.Throws<InvalidOperationException>(() => ValueEnumerable.Empty<int>().Reverse().First());
+        Assert.Throws<InvalidOperationException>(() => ValueEnumerable.Empty<int>().OrderBy(x => x).First());
+
+        ValueEnumerable.Empty<int>().Select(x => x - 1).FirstOrDefault().ShouldBe(0);
+        ValueEnumerable.Empty<int>().Select(x => x - 1).LastOrDefault(-5).ShouldBe(-5);
+        ValueEnumerable.Empty<int>().Select(x => x - 1).ElementAtOrDefault(3).ShouldBe(0);
+        ValueEnumerable.Empty<int>().Reverse().FirstOrDefault(-5).ShouldBe(-5);
+        ValueEnumerable.Empty<int>().Distinct().FirstOrDefault(-5).ShouldBe(-5);
+        ValueEnumerable.Empty<int>().Union([2, 7]).First().ShouldBe(2);
     }
 }
