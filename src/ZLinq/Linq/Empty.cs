@@ -29,7 +29,8 @@ namespace ZLinq.Linq
             return true;
         }
 
-        public bool TryCopyTo(Span<T> destination, Index offset) => true;
+        // Nothing to copy: only an empty destination succeeds, so TryGetFirst/TryGetLast/ElementAt callers do not read a default value.
+        public bool TryCopyTo(Span<T> destination, Index offset) => destination.Length == 0;
 
         public bool TryGetNext(out T current)
         {
