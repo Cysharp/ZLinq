@@ -55,6 +55,10 @@ namespace ZLinq
     }
 
     [StructLayout(LayoutKind.Auto)]
+#if UNITY_6000_5_OR_NEWER
+    // CalledTryGetNextChild and ParentNotFound are identity sentinels; keep them across Play Mode with domain reload disabled.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public struct GameObjectTraverser : ITraverser<GameObjectTraverser, GameObject>
     {
         static readonly object CalledTryGetNextChild = new object();
